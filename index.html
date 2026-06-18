@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tourassist.uz - Agency Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50 transition-colors duration-200">
+
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2">
+                <i data-lucide="compass" class="h-6 w-6 text-brand-500 animate-spin-slow"></i>
+                <span class="text-xl font-bold tracking-tight text-brand-500">tourassist<span class="text-slate-400 dark:text-slate-500">.uz</span></span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleLang()" id="langBtn" class="flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">
+                    🇺🇿 UZ
+                </button>
+                
+                <button onclick="toggleTheme()" class="rounded-md p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+                    <i data-lucide="sun" id="sunIcon" class="hidden h-5 w-5"></i>
+                    <i data-lucide="moon" id="moonIcon" class="h-5 w-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        
+        <div class="mb-8 border-b border-slate-200 dark:border-slate-800">
+            <nav class="flex space-x-8" aria-label="Tabs">
+                <button onclick="switchTab('tourmaker')" id="tab-tourmaker" class="border-brand-500 text-brand-600 dark:text-brand-400 border-b-2 py-4 px-1 text-sm font-medium flex items-center gap-2 context-tab">
+                    <i data-lucide="layers" class="h-4 w-4"></i> <span data-i18n="navTourMaker">TourMaker Sandbox</span>
+                </button>
+                <button onclick="switchTab('tours')" id="tab-tours" class="border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300 border-b-2 py-4 px-1 text-sm font-medium flex items-center gap-2 context-tab">
+                    <i data-lucide="map" class="h-4 w-4"></i> <span data-i18n="navTours">Tours Base</span>
+                </button>
+                <button onclick="switchTab('tourists')" id="tab-tourists" class="border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300 border-b-2 py-4 px-1 text-sm font-medium flex items-center gap-2 context-tab">
+                    <i data-lucide="users" class="h-4 w-4"></i> <span data-i18n="navTourists">Tourists Directory</span>
+                </button>
+            </nav>
+        </div>
+
+        <section id="view-tourmaker" class="tab-content block">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2"><i data-lucide="sliders" class="text-brand-500 h-5 w-5"></i><span data-i18n="tmTitle">Create Tour Parameters</span></h2>
+                        
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1" data-i18n="labelDest">Destination</label>
+                                <input type="text" id="tm-dest" placeholder="Samarkand, Bukhara..." class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1" data-i18n="labelTransport">Transport Type</label>
+                                <select id="tm-transport" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-brand-500">
+                                    <option value="Afrosiyob Train">Afrosiyob Train</option>
+                                    <option value="Comfort Bus">Comfort Bus</option>
+                                    <option value="Sedan Car">Sedan Car (Chevrolet Lacetti/Cobalt)</option>
+                                    <option value="Airplane">Airplane (Uzbekistan Airways)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1" data-i18n="labelStart">Start Date & Time</label>
+                                <input type="datetime-local" id="tm-start" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1" data-i18n="labelEnd">End Date & Time</label>
+                                <input type="datetime-local" id="tm-end" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-brand-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                            <h2 class="text-lg font-semibold flex items-center gap-2"><i data-lucide="clock" class="text-brand-500 h-5 w-5"></i><span data-i18n="tmItinerary">Interactive Schedule Timeline</span></h2>
+                            <button onclick="addScheduleRow()" class="flex items-center gap-1.5 self-start text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white px-3 py-2 rounded-lg transition">
+                                <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-i18n="btnAddRow">Add Event Row</span>
+                            </button>
+                        </div>
+
+                        <div id="schedule-container" class="space-y-3">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sticky top-24">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2"><i data-lucide="banknote" class="text-brand-500 h-5 w-5"></i><span data-i18n="calcTitle">Cost Calculation Engine</span></h2>
+                        
+                        <div class="space-y-4">
+                            <div class="rounded-lg bg-slate-50 p-4 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 block font-medium" data-i18n="calcLive">Auto Timeline Sum</span>
+                                <span class="text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400" id="live-calc-sum">0 UZS</span>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1" data-i18n="calcManual">Manual Override Base Price (Optional)</label>
+                                <div class="relative">
+                                    <input type="number" id="manual-price-override" oninput="calculateTotal()" placeholder="e.g. 1500000" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 pr-12 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-brand-500">
+                                    <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-semibold">UZS</span>
+                                </div>
+                            </div>
+
+                            <hr class="border-slate-200 dark:border-slate-800 my-2">
+
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400" data-i18n="finalBase">Total Base Price:</span>
+                                <span class="font-bold text-lg text-slate-800 dark:text-slate-200" id="final-base-price">0 UZS</span>
+                            </div>
+                            
+                            <p class="text-[11px] text-slate-400 italic" data-i18n="taxNote">*This pricing standard forms the raw net asset value before processing corporate tax bounds and internal margins.</p>
+
+                            <button onclick="saveTourFromSandbox()" class="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium py-3 rounded-lg shadow transition flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="h-4 w-4"></i> <span data-i18n="btnSaveTour">Save Sandbox to Active Tours</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-dashed border-slate-300 p-5 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/20">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-500 mb-3 flex items-center gap-1.5"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i><span data-i18n="bonusTitle">Smart Utility Extensions</span></h3>
+                        <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                            <li class="flex gap-2"><i data-lucide="send" class="h-4 w-4 text-sky-500 shrink-0"></i> <div><strong class="text-slate-800 dark:text-slate-200">Telegram/SMS Blast:</strong> Instant itinerary broadcast to assigned tourist phone channels.</div></li>
+                            <li class="flex gap-2"><i data-lucide="file-text" class="h-4 w-4 text-amber-500 shrink-0"></i> <div><strong class="text-slate-800 dark:text-slate-200">PDF Itinerary Export:</strong> Generates beautiful printouts formatted perfectly in UZ/RU for clients.</div></li>
+                            <li class="flex gap-2"><i data-lucide="user-check" class="h-4 w-4 text-indigo-500 shrink-0"></i> <div><strong class="text-slate-800 dark:text-slate-200">Guide & Driver Assignment:</strong> Sync local logistics leads to active schedules seamlessly.</div></li>
+                            <li class="flex gap-2"><i data-lucide="trending-up" class="h-4 w-4 text-emerald-500 shrink-0"></i> <div><strong class="text-slate-800 dark:text-slate-200">Profit Margin Calculator:</strong> Set custom percentage rules over the final sandbox base price.</div></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="view-tours" class="tab-content hidden">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex bg-slate-100 p-1 rounded-lg dark:bg-slate-800">
+                    <button onclick="filterTours('active')" id="btn-filter-active" class="px-4 py-1.5 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white transition" data-i18n="tourActive">Active Tours</button>
+                    <button onclick="filterTours('inactive')" id="btn-filter-inactive" class="px-4 py-1.5 text-xs font-medium rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="tourInactive">Inactive / Past</button>
+                </div>
+            </div>
+
+            <div id="tours-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                </div>
+        </section>
+
+        <section id="view-tourists" class="tab-content hidden">
+            <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="w-full sm:w-72 relative">
+                    <i data-lucide="search" class="absolute left-3 top-2.5 h-4 w-4 text-slate-400"></i>
+                    <input type="text" id="touristSearch" oninput="renderTourists()" placeholder="Search tourists..." class="w-full pl-9 rounded-lg border border-slate-200 bg-white p-2 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-brand-500">
+                </div>
+                <button onclick="openTouristModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition">
+                    <i data-lucide="user-plus" class="h-4 w-4"></i> <span data-i18n="btnAddTourist">Register New Tourist</span>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <table class="w-full border-collapse text-left text-sm text-slate-500 dark:text-slate-400">
+                    <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+                        <tr>
+                            <th scope="col" class="px-6 py-4" data-i18n="thName">Tourist Identity</th>
+                            <th scope="col" class="px-6 py-4" data-i18n="thPhone">Phone Contact</th>
+                            <th scope="col" class="px-6 py-4" data-i18n="thDest">Assigned Destination / Tour</th>
+                            <th scope="col" class="px-6 py-4" data-i18n="thStatus">Payment Processing State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tourist-table-rows" class="divide-y divide-slate-200 dark:divide-slate-800">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="touristModal" class="fixed inset-0 z-50 hidden bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white" data-i18n="modalTitle">Register New Tourist</h3>
+                <button onclick="closeTouristModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">FULL NAME</label>
+                    <input type="text" id="m-name" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">PHONE NUMBER</label>
+                    <input type="text" id="m-phone" value="+998 " class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">ASSIGNED TOUR</label>
+                    <select id="m-tour" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
+                        </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">PAYMENT STATUS</label>
+                    <select id="m-paystatus" class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
+                        <option value="Paid">Fully Paid (To'langan)</option>
+                        <option value="Partial">Partial Deposit (Qisman)</option>
+                        <option value="Unpaid">Unpaid (To'lanmagan)</option>
+                    </select>
+                </div>
+                <button onclick="saveTourist()" class="w-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold py-2.5 rounded-lg shadow-sm transition" data-i18n="modalSave">Confirm Registration</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- TRANSLATION DATA SYSTEM ---
+        let currentLang = 'uz';
+        const dictionary = {
+            uz: {
+                navTourMaker: "TourMaker Sandboki", navTours: "Turlar Bazasi", navTourists: "Turistlar Ro'yxati",
+                tmTitle: "Tur Parametrlarini Sozlash", labelDest: "Sayohat Yo'nalishi", labelTransport: "Transport Turi",
+                labelStart: "Boshlanish Sana va Vaqti", labelEnd: "Tugash Sana va Vaqti", tmItinerary: "Interaktiv Kun Tartibi",
+                btnAddRow: "Yangi Qator Qo'shish", calcTitle: "Xarajatlarni Hisoblash Engine", calcLive: "Kun tartibidan yig'ilgan summa",
+                calcManual: "Asosiy narxni qo'lda kiritish (Ixtiyoriy)", finalBase: "Umumiy Asosiy Narx:", 
+                taxNote: "*Ushbu narx soliqlar va agentlik foyda marjasidan holi bo'lgan sof tannarx hisoblanadi.",
+                btnSaveTour: "Sandbokni Aktiv Turlarga Saqlash", tourActive: "Aktiv Turlar", tourInactive: "Arxiv / O'tgan turlar",
+                btnAddTourist: "Yangi Turist Qo'shish", thName: "Turist Ma'lumoti", thPhone: "Telefon Raqami",
+                thDest: "Biriktirilgan Tur", thStatus: "To'lov Holati", modalTitle: "Yangi Turistni Ro'yxatga olish",
+                modalSave: "Ro'yxatga olishni tasdiqlash", timePlaceholder: "Vaqt", descPlaceholder: "Tadbir nomi...", pricePlaceholder: "Narxi",
+                bonusTitle: "Qo'shimcha Imkoniyatlar"
+            },
+            ru: {
+                navTourMaker: "Песочница TourMaker", navTours: "База Туров", navTourists: "Реестр Туристов",
+                tmTitle: "Параметры Конструктора Тура", labelDest: "Направление", labelTransport: "Тип Транспорта",
+                labelStart: "Дата и Время Начала", labelEnd: "Дата и Время Конца", tmItinerary: "Интерактивное Расписание",
+                btnAddRow: "Добавить Строку События", calcTitle: "Расчет Себестоимости", calcLive: "Сумма по расписанию",
+                calcManual: "Ручной ввод базовой цены (Опционально)", finalBase: "Итоговая Базовая Цена:",
+                taxNote: "*Эта цена представляет собой чистую себестоимость до расчета налогов и прибыли компании.",
+                btnSaveTour: "Сохранить Песочницу в Активные", tourActive: "Активные Туры", tourInactive: "Неактивные / Прошедшие",
+                btnAddTourist: "Зарегистрировать Туриста", thName: "Личность Туриста", thPhone: "Номер Телефона",
+                thDest: "Привязанный Маршрут", thStatus: "Статус Оплаты", modalTitle: "Регистрация Нового Туриста",
+                modalSave: "Подтвердить Регистрацию", timePlaceholder: "Время", descPlaceholder: "Событие...", pricePlaceholder: "Цена",
+                bonusTitle: "Смарт Расширения"
+            }
+        };
+
+        // --- CORE APPLICATION DATA STORE (STATE) ---
+        // Arrays are now completely blank awaiting JSON server fetch
+        let tours = [];
+        let tourists = [];
+        let currentTourFilter = 'active';
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadDatabase();
+            applyTranslations();
+            lucide.createIcons();
+        });
+
+        // --- ASYNC DATABASE LOGIC ---
+        async function loadDatabase() {
+            try {
+                const toursResponse = await fetch('http://localhost:3000/tours');
+                tours = await toursResponse.json();
+
+                const touristsResponse = await fetch('http://localhost:3000/tourists');
+                tourists = await touristsResponse.json();
+
+                renderTours();
+                renderTourists();
+            } catch (error) {
+                console.error("Database connection failed! Ensure json-server is running on port 3000.", error);
+            }
+        }
+
+        // --- THEME ENGINE ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                document.getElementById('sunIcon').classList.remove('hidden');
+                document.getElementById('moonIcon').classList.add('hidden');
+            } else {
+                html.classList.add('dark');
+                document.getElementById('sunIcon').classList.add('hidden');
+                document.getElementById('moonIcon').classList.remove('hidden');
+            }
+        }
+
+        // --- TRANSLATION ENGINE ---
+        function toggleLang() {
+            currentLang = currentLang === 'uz' ? 'ru' : 'uz';
+            document.getElementById('langBtn').innerText = currentLang === 'uz' ? '🇺🇿 UZ' : '🇷🇺 RU';
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dictionary[currentLang][key]) {
+                    el.innerText = dictionary[currentLang][key];
+                }
+            });
+            document.querySelectorAll('.time-input').forEach(el => el.placeholder = dictionary[currentLang].timePlaceholder);
+            document.querySelectorAll('.desc-input').forEach(el => el.placeholder = dictionary[currentLang].descPlaceholder);
+            document.querySelectorAll('.price-input').forEach(el => el.placeholder = dictionary[currentLang].pricePlaceholder);
+        }
+
+        // --- NAVIGATION ENGINE ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(view => view.classList.remove('block'));
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            document.getElementById('view-' + tabId).classList.add('block');
+
+            document.querySelectorAll('.context-tab').forEach(tab => {
+                tab.classList.remove('border-brand-500', 'text-brand-600', 'dark:text-brand-400');
+                tab.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+            });
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+            activeTab.classList.add('border-brand-500', 'text-brand-600', 'dark:text-brand-400');
+        }
+
+        // --- TOURMAKER ENGINE ---
+        function addScheduleRow(time = '', desc = '', price = '') {
+            const container = document.getElementById('schedule-container');
+            const rowId = 'row-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+            
+            const rowHtml = `
+                <div id="${rowId}" class="flex flex-wrap items-center gap-2 bg-slate-50 p-2.5 rounded-lg dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 timeline-row">
+                    <input type="text" value="${time}" placeholder="${dictionary[currentLang].timePlaceholder}" class="time-input w-20 rounded-md border border-slate-200 bg-white p-1.5 text-xs text-center outline-none dark:border-slate-700 dark:bg-slate-900">
+                    <input type="text" value="${desc}" placeholder="${dictionary[currentLang].descPlaceholder}" class="desc-input flex-1 min-w-[150px] rounded-md border border-slate-200 bg-white p-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900">
+                    <div class="relative w-32">
+                        <input type="number" value="${price}" oninput="calculateTotal()" placeholder="${dictionary[currentLang].pricePlaceholder}" class="price-input w-full rounded-md border border-slate-200 bg-white p-1.5 pr-7 text-xs outline-none dark:border-slate-700 dark:bg-slate-900 text-right">
+                        <span class="absolute right-1.5 top-2 text-[10px] text-slate-400 font-semibold">UZS</span>
+                    </div>
+                    <button onclick="removeScheduleRow('${rowId}')" class="text-rose-500 hover:text-rose-700 p-1.5"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', rowHtml);
+            lucide.createIcons();
+            calculateTotal();
+        }
+
+        function removeScheduleRow(rowId) {
+            document.getElementById(rowId).remove();
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let liveSum = 0;
+            document.querySelectorAll('.timeline-row').forEach(row => {
+                const pValue = row.querySelector('.price-input').value;
+                if (pValue) liveSum += parseFloat(pValue);
+            });
+
+            document.getElementById('live-calc-sum').innerText = liveSum.toLocaleString('uz-UZ') + " UZS";
+
+            const manualOverride = document.getElementById('manual-price-override').value;
+            const finalBase = manualOverride ? parseFloat(manualOverride) : liveSum;
+
+            document.getElementById('final-base-price').innerText = finalBase.toLocaleString('uz-UZ') + " UZS";
+            return finalBase;
+        }
+
+        async function saveTourFromSandbox() {
+            const dest = document.getElementById('tm-dest').value;
+            if (!dest) {
+                alert(currentLang === 'uz' ? "Iltimos, yo'nalishni kiriting!" : "Пожалуйста, введите направление!");
+                return;
+            }
+
+            const finalPrice = calculateTotal();
+            
+            // Dynamic ID generation
+            const generatedId = "T-" + Date.now().toString().slice(-4);
+            
+            const newTour = {
+                id: generatedId,
+                destination: dest,
+                transport: document.getElementById('tm-transport').value,
+                start: document.getElementById('tm-start').value || new Date().toISOString().slice(0, 16),
+                end: document.getElementById('tm-end').value || new Date().toISOString().slice(0, 16),
+                price: finalPrice,
+                active: true
+            };
+
+            try {
+                // Post to json-server database
+                await fetch('http://localhost:3000/tours', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newTour)
+                });
+
+                tours.push(newTour);
+                renderTours();
+                switchTab('tours');
+                
+                // Clear Sandbox Form
+                document.getElementById('tm-dest').value = '';
+                document.getElementById('manual-price-override').value = '';
+                document.getElementById('tm-start').value = '';
+                document.getElementById('tm-end').value = '';
+                document.getElementById('schedule-container').innerHTML = ''; 
+                calculateTotal();
+            } catch (err) {
+                console.error(err);
+                alert("Failed to save tour. Is JSON server running?");
+            }
+        }
+
+        // --- TOURS INTERFACE ---
+        function filterTours(type) {
+            currentTourFilter = type;
+            const actBtn = document.getElementById('btn-filter-active');
+            const inactBtn = document.getElementById('btn-filter-inactive');
+            
+            if (type === 'active') {
+                actBtn.className = "px-4 py-1.5 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white transition";
+                inactBtn.className = "px-4 py-1.5 text-xs font-medium rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+            } else {
+                inactBtn.className = "px-4 py-1.5 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white transition";
+                actBtn.className = "px-4 py-1.5 text-xs font-medium rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+            }
+            renderTours();
+        }
+
+        function renderTours() {
+            const container = document.getElementById('tours-grid');
+            container.innerHTML = '';
+            
+            const visibleTours = tours.filter(t => currentTourFilter === 'active' ? t.active : !t.active);
+            
+            if (visibleTours.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No tours available. Create one in the Sandbox!</div>`;
+                return;
+            }
+
+            visibleTours.forEach(t => {
+                const count = tourists.filter(tr => tr.tourId === t.id).length;
+                const card = `
+                    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">${t.id}</span>
+                                <span class="flex items-center gap-1 text-xs text-slate-400"><i data-lucide="users" class="h-3.5 w-3.5"></i> ${count} Booked</span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 dark:text-slate-100 mb-2">${t.destination}</h3>
+                            <div class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 mb-4">
+                                <p class="flex items-center gap-1.5"><i data-lucide="truck" class="h-3.5 w-3.5 text-brand-500"></i> ${t.transport}</p>
+                                <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="h-3.5 w-3.5 text-brand-500"></i> ${t.start.replace('T', ' ')}</p>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Net Base</span>
+                            <span class="font-bold text-sm text-emerald-600 dark:text-emerald-400">${t.price.toLocaleString('uz-UZ')} UZS</span>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', card);
+            });
+            lucide.createIcons();
+        }
+
+        // --- TOURISTS DIRECTORY INTERFACE ---
+        function renderTourists() {
+            const query = document.getElementById('touristSearch').value.toLowerCase();
+            const tbody = document.getElementById('tourist-table-rows');
+            tbody.innerHTML = '';
+
+            // Sorted tourists array based on tourId (Alphabetical matching)
+            const sortedTourists = [...tourists].sort((a, b) => a.tourId.localeCompare(b.tourId));
+
+            if (sortedTourists.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-slate-400 text-sm">No tourists registered yet.</td></tr>`;
+                return;
+            }
+
+            sortedTourists.forEach(tr => {
+                if (tr.name.toLowerCase().includes(query) || tr.phone.includes(query)) {
+                    const matchedTour = tours.find(t => t.id === tr.tourId);
+                    const destName = matchedTour ? matchedTour.destination : "Unassigned";
+                    
+                    let statusBadge = '';
+                    if (tr.status === 'Paid') statusBadge = '<span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">Paid</span>';
+                    else if (tr.status === 'Partial') statusBadge = '<span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">Deposit</span>';
+                    else statusBadge = '<span class="inline-flex items-center rounded-md bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700 dark:bg-rose-950/40 dark:text-rose-400">Unpaid</span>';
+
+                    const row = `
+                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                            <td class="whitespace-nowrap px-6 py-4">
+                                <div class="font-medium text-slate-900 dark:text-white text-xs sm:text-sm">${tr.name}</div>
+                                <div class="text-[10px] text-slate-400 font-mono">${tr.id}</div>
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono">${tr.phone}</td>
+                            <td class="whitespace-nowrap px-6 py-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">${destName} <span class="text-[10px] text-slate-400 ml-1">(${tr.tourId})</span></td>
+                            <td class="whitespace-nowrap px-6 py-4">${statusBadge}</td>
+                        </tr>
+                    `;
+                    tbody.insertAdjacentHTML('beforeend', row);
+                }
+            });
+        }
+
+        // --- MODAL CONTROLS ---
+        function openTouristModal() {
+            if (tours.length === 0) {
+                alert(currentLang === 'uz' ? "Oldin turlar bazasida tur yarating!" : "Сначала создайте тур в базе!");
+                return;
+            }
+
+            const select = document.getElementById('m-tour');
+            select.innerHTML = '';
+            tours.forEach(t => {
+                select.insertAdjacentHTML('beforeend', `<option value="${t.id}">${t.destination} (${t.id})</option>`);
+            });
+            document.getElementById('touristModal').classList.remove('hidden');
+        }
+
+        function closeTouristModal() {
+            document.getElementById('touristModal').classList.add('hidden');
+        }
+
+        async function saveTourist() {
+            const name = document.getElementById('m-name').value;
+            if (!name) return alert("Enter tourist name");
+
+            const newTourist = {
+                id: "USR-" + Date.now().toString().slice(-4),
+                name: name,
+                phone: document.getElementById('m-phone').value,
+                tourId: document.getElementById('m-tour').value,
+                status: document.getElementById('m-paystatus').value
+            };
+
+            try {
+                // Post to json-server database
+                await fetch('http://localhost:3000/tourists', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newTourist)
+                });
+
+                tourists.push(newTourist);
+                renderTourists();
+                renderTours(); // To update the 'Booked' count on the tour cards
+                closeTouristModal();
+                
+                // Clear out the inputs
+                document.getElementById('m-name').value = '';
+                document.getElementById('m-phone').value = '+998 ';
+            } catch (err) {
+                console.error(err);
+                alert("Failed to save tourist. Is JSON server running?");
+            }
+        }
+    </script>
+</body>
+</html>
